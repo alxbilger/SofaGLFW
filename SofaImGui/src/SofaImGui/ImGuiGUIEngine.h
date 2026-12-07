@@ -99,6 +99,7 @@ protected:
     windows::WindowState winManagerSceneGraph;
     windows::WindowState winManagerSelectionDescription;
     windows::WindowState winManagerPerformances;
+    windows::WindowState winManagerMemory;
     windows::WindowState winManagerDisplayFlags;
     windows::WindowState winManagerPlugins;
     windows::WindowState winManagerComponents;

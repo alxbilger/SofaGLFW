@@ -49,6 +49,7 @@
 #include "windows/MouseManager.h"
 #include "windows/Snapshot.h"
 #include "windows/Performances.h"
+#include "windows/Memory.h"
 #include "windows/Plugins.h"
 #include "windows/Profiler.h"
 #include "windows/SceneGraph.h"
@@ -101,6 +102,7 @@ ImGuiGUIEngine::ImGuiGUIEngine()
     , winManagerSceneGraph(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("scenegraph.txt")))
     , winManagerSelectionDescription(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("selectiondescription.txt")))
     , winManagerPerformances(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("performances.txt")))
+    , winManagerMemory(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("memory.txt")))
     , winManagerDisplayFlags(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("displayflags.txt")))
     , winManagerPlugins(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("plugins.txt")))
     , winManagerComponents(helper::system::FileSystem::append(sofaimgui::getConfigurationFolderPath(), std::string("components.txt")))
@@ -405,6 +407,7 @@ void ImGuiGUIEngine::startFrame(sofaglfw::SofaGLFWBaseGUI* baseGUI)
 
     static constexpr auto windowNameViewport = ICON_FA_DICE_D6 "  Viewport";
     static constexpr auto windowNamePerformances = ICON_FA_CHART_LINE "  Performances";
+    static constexpr auto windowNameMemory = ICON_FA_MEMORY "  Memory";
     static constexpr auto windowNameProfiler = ICON_FA_HOURGLASS "  Profiler";
     static constexpr auto windowNameSceneGraph = ICON_FA_SITEMAP "  Scene Graph";
     static constexpr auto windowNameSelectionDescription = ICON_FA_SITEMAP "  Selection details";
@@ -574,6 +577,7 @@ void ImGuiGUIEngine::startFrame(sofaglfw::SofaGLFWBaseGUI* baseGUI)
 
             ImGui::Checkbox(windowNameViewport, winManagerViewPort.getStatePtr());
             ImGui::Checkbox(windowNamePerformances, winManagerPerformances.getStatePtr());
+            ImGui::Checkbox(windowNameMemory, winManagerMemory.getStatePtr());
 
             ImGui::Checkbox(windowNameProfiler, winManagerProfiler.getStatePtr());
 
@@ -726,6 +730,12 @@ void ImGuiGUIEngine::startFrame(sofaglfw::SofaGLFWBaseGUI* baseGUI)
      * Performances window
      **************************************/
     windows::showPerformances(windowNamePerformances, io,  winManagerPerformances);
+
+
+    /***************************************
+     * Memory window
+     **************************************/
+    windows::showMemory(windowNameMemory, winManagerMemory);
 
 
     /***************************************
